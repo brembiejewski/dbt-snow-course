@@ -3,7 +3,6 @@
   ────────────────────────
   Staging model for the TPC-H CUSTOMER source table.
 */
-
 with
 
 source as (
@@ -30,4 +29,16 @@ renamed as (
 )
 
 select * from renamed
--- place update simulation here
+where customer_id <> '150000'
+union all
+select
+150000
+,10	
+,'Customer#000150000'
+,'DD7m6OBUJqlbTpiYmzK9SYuJBG266UKoAsKH'	
+,'20-354-401-2016' 
+,2530.68	
+,'MACHINERY'
+,'kages nag quickly for the regular theodolites. carefully even pin'
+
+{{ config(materialized='table') }}
